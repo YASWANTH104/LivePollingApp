@@ -6,14 +6,13 @@ import PollForm from "../components/PollForm";
 import { useNavigate, useLocation } from "react-router-dom";
 
 export default function TeacherPage() {
-  const [pollState, setPollState] = useState("waiting"); // "waiting" | "active" | "result"
-  const [pollData, setPollData] = useState(null); // { question, options, duration, ... }
+  const [pollState, setPollState] = useState("waiting");
+  const [pollData, setPollData] = useState(null);
   const [timer, setTimer] = useState(0);
-  const [results, setResults] = useState([]); // percentages
+  const [results, setResults] = useState([]);
   const navigate = useNavigate();
   const location = useLocation();
 
-  // Socket.IO listeners
   useEffect(() => {
     socket.emit("get_current_poll");
     socket.on("poll_started", (data) => {
@@ -25,10 +24,9 @@ export default function TeacherPage() {
       setPollData(data);
       setPollState("result");
       setTimer(0);
-      // Calculate percentages
       const total = data.answers.length || 1;
-      const counts = data.options.map((_, i) =>
-        data.answers.filter((a) => a.optionIndex === i).length
+      const counts = data.options.map(
+        (_, i) => data.answers.filter((a) => a.optionIndex === i).length,
       );
       setResults(counts.map((c) => Math.round((c / total) * 100)));
     });
@@ -42,10 +40,14 @@ export default function TeacherPage() {
     };
   }, []);
 
-  // Timer for active poll
   useEffect(() => {
     let interval;
-    if (pollState === "active" && pollData && pollData.createdAt && pollData.duration) {
+    if (
+      pollState === "active" &&
+      pollData &&
+      pollData.createdAt &&
+      pollData.duration
+    ) {
       const getTimeLeft = () => {
         const now = Date.now();
         const start = new Date(pollData.createdAt).getTime();
@@ -64,22 +66,17 @@ export default function TeacherPage() {
     return () => clearInterval(interval);
   }, [pollState, pollData]);
 
-  // Handler for asking a new question (show poll creation form)
   const handleAskNewQuestion = () => {
     setPollState("waiting");
     setPollData(null);
     setTimer(0);
     setResults([]);
-    // Optionally show poll creation form here
   };
 
-  // Handler for viewing poll history
   const handleViewHistory = () => {
-    // Implement navigation or modal for poll history
-    alert("View Poll history clicked");
+    navigate("/history");
   };
 
-  // Always show poll history button (not on PollHistory page)
   const pollHistoryButton = location.pathname !== "/history" && (
     <button
       className="fixed top-8 right-8 bg-[#7765DA]/15 text-[#7765DA] px-8 py-4 rounded-full font-bold text-lg shadow-lg hover:bg-[#7765DA]/25 z-50"
@@ -89,44 +86,47 @@ export default function TeacherPage() {
     </button>
   );
 
-  // Waiting for poll: show only the poll creation form
   if (pollState === "waiting" || !pollData) {
-    return <>
-      {pollHistoryButton}
-      <PollForm />
-    </>;
+    return (
+      <>
+        {pollHistoryButton}
+        <PollForm />
+      </>
+    );
   }
 
-  // Active poll UI
   if (pollState === "active") {
-    return <>
-      {pollHistoryButton}
-      <ActivePoll
-        questionNumber={1}
-        timer={timer}
-        question={pollData.question}
-        options={pollData.options.map(opt => opt.text)}
-        userType="teacher"
-        answers={pollData.answers || []}
-      />
-    </>;
+    return (
+      <>
+        {pollHistoryButton}
+        <ActivePoll
+          questionNumber={1}
+          timer={timer}
+          question={pollData.question}
+          options={pollData.options.map((opt) => opt.text)}
+          userType="teacher"
+          answers={pollData.answers || []}
+        />
+      </>
+    );
   }
 
-  // Poll result UI
   if (pollState === "result") {
-    return <>
-      {pollHistoryButton}
-      <PollResult
-        questionNumber={1}
-        timer={timer}
-        question={pollData.question}
-        options={pollData.options.map(opt => opt.text)}
-        results={results}
-        userType="teacher"
-        onAskNewQuestion={handleAskNewQuestion}
-        onViewHistory={handleViewHistory}
-      />
-    </>;
+    return (
+      <>
+        {pollHistoryButton}
+        <PollResult
+          questionNumber={1}
+          timer={timer}
+          question={pollData.question}
+          options={pollData.options.map((opt) => opt.text)}
+          results={results}
+          userType="teacher"
+          onAskNewQuestion={handleAskNewQuestion}
+          onViewHistory={handleViewHistory}
+        />
+      </>
+    );
   }
 
   return null;

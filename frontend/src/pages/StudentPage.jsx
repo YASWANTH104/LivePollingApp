@@ -9,11 +9,11 @@ export default function StudentPage() {
     sessionStorage.getItem("studentName") || "",
   );
   const [input, setInput] = useState("");
-  const [pollState, setPollState] = useState("waiting"); // "waiting" | "active" | "result"
-  const [pollData, setPollData] = useState(null); // { question, options, duration, ... }
+  const [pollState, setPollState] = useState("waiting");
+  const [pollData, setPollData] = useState(null);
   const [selected, setSelected] = useState(null);
   const [timer, setTimer] = useState(0);
-  const [results, setResults] = useState([]); // percentages
+  const [results, setResults] = useState([]);
   const [hasSubmitted, setHasSubmitted] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
@@ -27,7 +27,6 @@ export default function StudentPage() {
     </button>
   );
 
-  // Handle name entry
   const handleContinue = () => {
     if (input.trim()) {
       sessionStorage.setItem("studentName", input.trim());
@@ -35,7 +34,6 @@ export default function StudentPage() {
     }
   };
 
-  // Socket.IO listeners
   useEffect(() => {
     if (!studentName) return;
     socket.emit("get_current_poll");
@@ -44,13 +42,12 @@ export default function StudentPage() {
       setPollState("active");
       setSelected(null);
       setTimer(data.duration || 60);
-      setHasSubmitted(false); // Reset on new poll
+      setHasSubmitted(false);
     });
     socket.on("poll_ended", (data) => {
       setPollData(data);
       setPollState("result");
       setTimer(0);
-      // Calculate percentages
       const total = data.answers.length || 1;
       const counts = data.options.map(
         (_, i) => data.answers.filter((a) => a.optionIndex === i).length,
@@ -67,7 +64,6 @@ export default function StudentPage() {
     };
   }, [studentName]);
 
-  // Timer for active poll
   useEffect(() => {
     let interval;
     if (
@@ -94,7 +90,6 @@ export default function StudentPage() {
     return () => clearInterval(interval);
   }, [pollState, pollData]);
 
-  // Handle answer submit
   const handleSubmit = () => {
     if (selected !== null && pollData && !hasSubmitted) {
       socket.emit("submit_answer", {
@@ -105,7 +100,6 @@ export default function StudentPage() {
     }
   };
 
-  // Name entry UI
   if (!studentName) {
     return (
       <>
@@ -145,7 +139,6 @@ export default function StudentPage() {
     );
   }
 
-  // Waiting for poll
   if (pollState === "waiting" || !pollData) {
     return (
       <>
@@ -181,7 +174,6 @@ export default function StudentPage() {
     );
   }
 
-  // Active poll UI
   if (pollState === "active") {
     return (
       <>
@@ -209,7 +201,6 @@ export default function StudentPage() {
     );
   }
 
-  // Poll result UI
   if (pollState === "result") {
     return (
       <>

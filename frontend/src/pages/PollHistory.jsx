@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { api } from "../utils/api";
 import { useNavigate } from "react-router-dom";
+import { ArrowLeft } from "lucide-react";
 
 export default function PollHistory() {
   const [history, setHistory] = useState([]);
@@ -25,10 +26,11 @@ export default function PollHistory() {
             View <span className="font-extrabold">Poll History</span>
           </h1>
           <button
-            className="bg-[#7765DA]/15 text-[#7765DA] px-6 py-2 rounded-full font-semibold shadow hover:bg-[#7765DA]/25"
+            className="bg-[#7765DA]/15 text-[#7765DA] px-6 py-2 rounded-full font-semibold shadow hover:bg-[#7765DA]/25 flex items-center gap-2"
             onClick={() => navigate(-1)}
           >
-            ← Back
+            <ArrowLeft size={18} />
+            Back
           </button>
         </div>
 

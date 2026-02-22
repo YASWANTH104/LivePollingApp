@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { socket } from "../utils/socket";
+import { Sparkles } from "lucide-react";
 
 export default function PollForm() {
   const [question, setQuestion] = useState("");
@@ -43,9 +44,10 @@ export default function PollForm() {
         onSubmit={handleSubmit}
         className="w-full max-w-3xl bg-white border border-[#6E6E6E]/20 rounded-xl p-8 md:p-10"
       >
-        <span className="inline-flex self-start px-4 py-1 rounded-full bg-[#7765DA]/15 text-[#7765DA] text-xs font-semibold mb-4">
-          ✨ Intervue Poll
-        </span>
+      <span className="px-4 py-1 rounded-full bg-[#7765DA]/15 text-[#7765DA] text-sm font-medium mb-6 mt-4 flex items-center gap-2 w-fit">
+        <Sparkles size={16} />
+        Intervue Poll
+      </span>
         <h2 className="text-4xl font-bold text-[#373737] mb-2">Let&apos;s Get Started</h2>
         <p className="text-[#6E6E6E] text-sm max-w-2xl mb-8">
           You&apos;ll have the ability to create and manage polls, ask questions, and monitor your students&apos; responses in real-time.

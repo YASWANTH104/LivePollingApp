@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { Sparkles } from "lucide-react";
 
 export default function RoleSelector() {
   const [selected, setSelected] = useState("student");
@@ -12,8 +13,9 @@ export default function RoleSelector() {
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-[#F2F2F2]">
-      <span className="px-4 py-1 rounded-full bg-[#7765DA]/15 text-[#7765DA] text-sm font-medium mb-6 mt-4">
-        ✨ Intervue Poll
+      <span className="px-4 py-1 rounded-full bg-[#7765DA]/15 text-[#7765DA] text-sm font-medium mb-6 mt-4 flex items-center gap-2 w-fit">
+        <Sparkles size={16} />
+        Intervue Poll
       </span>
       <h1 className="text-3xl font-bold mb-2 text-center">
         Welcome to the{" "}
