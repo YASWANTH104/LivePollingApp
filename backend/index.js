@@ -19,7 +19,7 @@ const io = new Server(server, {
 app.use(cors());
 app.use(express.json());
 
-const connectToDB = require('./utils/database');
+const { connectToDB } = require('./utils/database');
 
 const historyRoutes = require('./routes/history');
 

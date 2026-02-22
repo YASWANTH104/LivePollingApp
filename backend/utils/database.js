@@ -18,10 +18,16 @@ const connectToDB = async () => {
 
     isConnected = true;
 
-    console.log(' connected')
+    console.log('MongoDB connected');
   } catch (error) {
-    console.log(error);
+    isConnected = false;
+    console.error('MongoDB connection failed:', error.message);
   }
 }
 
-module.exports = connectToDB;
+const isDBConnected = () => isConnected && mongoose.connection.readyState === 1;
+
+module.exports = {
+  connectToDB,
+  isDBConnected,
+};
