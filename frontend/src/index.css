@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --lps-primary: #7765da;
+  --lps-secondary: #5767d0;
+  --lps-accent: #4f0dce;
+  --lps-bg: #f2f2f2;
+  --lps-dark: #373737;
+  --lps-muted: #6e6e6e;
+}
+
+body {
+  background-color: var(--lps-bg);
+  color: var(--lps-dark);
+}
