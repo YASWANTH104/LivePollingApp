@@ -1,5 +1,3 @@
-// models/Poll.js
-// Mongoose model for Polls
 const mongoose = require("mongoose");
 
 const pollSchema = new mongoose.Schema({

@@ -16,7 +16,6 @@ export default function PollForm() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // TODO: Integrate with backend (socket emit)
   };
 
   return (

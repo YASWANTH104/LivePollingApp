@@ -5,8 +5,8 @@ export default function PollResult({
   timer = 0,
   question = "",
   options = [],
-  results = [], // array of percentages
-  userType = "student", // "student" or "teacher"
+  results = [],
+  userType = "student",
   onAskNewQuestion,
   onViewHistory,
   message = "Wait for the teacher to ask a new question..",

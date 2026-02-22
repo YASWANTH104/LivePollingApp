@@ -8,8 +8,8 @@ export default function ActivePoll({
   selected = null,
   onSelect,
   onSubmit,
-  userType = "student", // "student" or "teacher"
-  answers = [], // array of { studentName, optionIndex, answeredAt }
+  userType = "student",
+  answers = [],
 }) {
   const answerCounts =
     userType === "teacher"
