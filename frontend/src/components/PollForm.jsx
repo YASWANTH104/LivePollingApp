@@ -6,7 +6,7 @@ export default function PollForm() {
   const [question, setQuestion] = useState("");
   const [options, setOptions] = useState([
     { text: "", isCorrect: false },
-    { text: "", isCorrect: false }
+    { text: "", isCorrect: false },
   ]);
   const [duration, setDuration] = useState(60);
 
@@ -17,10 +17,13 @@ export default function PollForm() {
   };
 
   const handleCorrectChange = (idx, value) => {
-    setOptions(options.map((opt, i) => i === idx ? { ...opt, isCorrect: value } : opt));
+    setOptions(
+      options.map((opt, i) => (i === idx ? { ...opt, isCorrect: value } : opt)),
+    );
   };
 
-  const addOption = () => setOptions([...options, { text: "", isCorrect: false }]);
+  const addOption = () =>
+    setOptions([...options, { text: "", isCorrect: false }]);
   const removeOption = (idx) => setOptions(options.filter((_, i) => i !== idx));
 
   const handleSubmit = (e) => {
@@ -28,12 +31,12 @@ export default function PollForm() {
     socket.emit("create_poll", {
       question,
       options,
-      duration
+      duration,
     });
     setQuestion("");
     setOptions([
       { text: "", isCorrect: false },
-      { text: "", isCorrect: false }
+      { text: "", isCorrect: false },
     ]);
     setDuration(60);
   };
@@ -44,17 +47,22 @@ export default function PollForm() {
         onSubmit={handleSubmit}
         className="w-full max-w-3xl bg-white border border-[#6E6E6E]/20 rounded-xl p-8 md:p-10"
       >
-      <span className="px-4 py-1 rounded-full bg-[#7765DA]/15 text-[#7765DA] text-sm font-medium mb-6 mt-4 flex items-center gap-2 w-fit">
-        <Sparkles size={16} />
-        Intervue Poll
-      </span>
-        <h2 className="text-4xl font-bold text-[#373737] mb-2">Let&apos;s Get Started</h2>
+        <span className="px-4 py-1 rounded-full bg-gradient-to-r from-[#7765DA] to-[#4F0DCE] text-white text-sm font-medium mb-6 mt-4 flex items-center gap-2 w-fit">
+          <Sparkles size={16} />
+          Intervue Poll
+        </span>
+        <h2 className="text-4xl font-bold text-[#373737] mb-2">
+          Let&apos;s Get Started
+        </h2>
         <p className="text-[#6E6E6E] text-sm max-w-2xl mb-8">
-          You&apos;ll have the ability to create and manage polls, ask questions, and monitor your students&apos; responses in real-time.
+          You&apos;ll have the ability to create and manage polls, ask
+          questions, and monitor your students&apos; responses in real-time.
         </p>
 
         <div className="flex items-center justify-between gap-4 mb-2">
-          <label className="text-sm font-semibold text-[#373737]">Enter your question</label>
+          <label className="text-sm font-semibold text-[#373737]">
+            Enter your question
+          </label>
           <select
             value={duration}
             onChange={(e) => setDuration(Number(e.target.value))}
@@ -152,7 +160,7 @@ export default function PollForm() {
             className="bg-gradient-to-r from-[#7765DA] to-[#5767D0] text-white font-semibold px-8 py-2.5 rounded-full shadow hover:from-[#6754cd] hover:to-[#4d5fc0] transition-colors"
             type="submit"
           >
-            Create Poll
+            Ask Question
           </button>
         </div>
       </form>

@@ -3,6 +3,8 @@ import { socket } from "../utils/socket";
 import ActivePoll from "../components/ActivePoll";
 import PollResult from "../components/PollResult";
 import { useNavigate, useLocation } from "react-router-dom";
+import { Sparkles, Eye } from "lucide-react";
+import { TailSpin } from "react-loader-spinner";
 
 export default function StudentPage() {
   const [studentName, setStudentName] = useState(
@@ -20,9 +22,10 @@ export default function StudentPage() {
 
   const pollHistoryButton = location.pathname !== "/history" && (
     <button
-      className="fixed top-8 right-8 bg-[#7765DA]/15 text-[#7765DA] px-6 py-3 rounded-full font-medium shadow hover:bg-[#7765DA]/25 z-50"
+      className="fixed top-8 right-8 bg-[#7765DA]/15 text-[#7765DA] px-6 py-3 rounded-full font-medium shadow hover:bg-[#7765DA]/25 z-50 flex items-center gap-2"
       onClick={() => navigate("/history")}
     >
+      <Eye size={18} />
       View Poll History
     </button>
   );
@@ -105,8 +108,9 @@ export default function StudentPage() {
       <>
         {pollHistoryButton}
         <div className="flex flex-col items-center justify-center min-h-screen bg-[#F2F2F2]">
-          <span className="px-4 py-1 rounded-full bg-[#7765DA]/15 text-[#7765DA] text-sm font-medium mb-6 mt-4">
-            ✨ Intervue Poll
+          <span className="px-4 py-1 rounded-full bg-gradient-to-r from-[#7765DA] to-[#4F0DCE] text-white text-sm font-medium mb-6 mt-4 flex items-center gap-2 w-fit">
+            <Sparkles size={16} />
+            Intervue Poll
           </span>
           <h1 className="text-3xl font-bold mb-2 text-center">
             Let's <span className="font-extrabold">Get Started</span>
@@ -144,29 +148,21 @@ export default function StudentPage() {
       <>
         {pollHistoryButton}
         <div className="flex flex-col items-center justify-center min-h-screen bg-[#F2F2F2]">
-          <span className="px-4 py-1 rounded-full bg-[#7765DA]/15 text-[#7765DA] text-sm font-medium mb-6 mt-4">
-            ✨ Intervue Poll
+          <span className="px-4 py-1 rounded-full bg-gradient-to-r from-[#7765DA] to-[#4F0DCE] text-white text-sm font-medium mb-6 mt-4 flex items-center gap-2 w-fit">
+            <Sparkles size={16} />
+            Intervue Poll
           </span>
-          <svg
-            className="animate-spin h-12 w-12 text-[#5767D0] mb-6"
-            viewBox="0 0 24 24"
-          >
-            <circle
-              className="opacity-25"
-              cx="12"
-              cy="12"
-              r="10"
-              stroke="currentColor"
-              strokeWidth="4"
-              fill="none"
-            />
-            <path
-              className="opacity-75"
-              fill="currentColor"
-              d="M4 12a8 8 0 018-8v8z"
-            />
-          </svg>
-          <h2 className="text-2xl font-semibold text-center">
+          <TailSpin
+            visible={true}
+            height="80"
+            width="80"
+            color="#4F0DCE"
+            ariaLabel="tail-spin-loading"
+            radius="1"
+            wrapperStyle={{}}
+            wrapperClass=""
+          />
+          <h2 className="text-2xl font-semibold text-center mt-5">
             Wait for the teacher to ask questions..
           </h2>
         </div>

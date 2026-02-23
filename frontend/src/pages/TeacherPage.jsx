@@ -4,6 +4,7 @@ import ActivePoll from "../components/ActivePoll";
 import PollResult from "../components/PollResult";
 import PollForm from "../components/PollForm";
 import { useNavigate, useLocation } from "react-router-dom";
+import { Eye } from "lucide-react";
 
 export default function TeacherPage() {
   const [pollState, setPollState] = useState("waiting");
@@ -79,9 +80,10 @@ export default function TeacherPage() {
 
   const pollHistoryButton = location.pathname !== "/history" && (
     <button
-      className="fixed top-8 right-8 bg-[#7765DA]/15 text-[#7765DA] px-8 py-4 rounded-full font-bold text-lg shadow-lg hover:bg-[#7765DA]/25 z-50"
+      className="fixed top-8 right-8 bg-[#7765DA]/15 text-[#7765DA] px-8 py-4 rounded-full font-bold text-lg shadow-lg hover:bg-[#7765DA]/25 z-50 flex items-center gap-2"
       onClick={() => navigate("/history")}
     >
+      <Eye size={20} />
       View Poll History
     </button>
   );

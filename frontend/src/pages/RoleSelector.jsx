@@ -13,7 +13,7 @@ export default function RoleSelector() {
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen bg-[#F2F2F2]">
-      <span className="px-4 py-1 rounded-full bg-[#7765DA]/15 text-[#7765DA] text-sm font-medium mb-6 mt-4 flex items-center gap-2 w-fit">
+      <span className="px-4 py-1 rounded-full bg-gradient-to-r from-[#7765DA] to-[#4F0DCE] text-white text-sm font-medium mb-6 mt-4 flex items-center gap-2 w-fit">
         <Sparkles size={16} />
         Intervue Poll
       </span>

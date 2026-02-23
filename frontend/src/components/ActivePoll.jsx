@@ -13,7 +13,9 @@ export default function ActivePoll({
 }) {
   const answerCounts =
     userType === "teacher"
-      ? options.map((_, idx) => answers.filter((a) => a.optionIndex === idx).length)
+      ? options.map(
+          (_, idx) => answers.filter((a) => a.optionIndex === idx).length,
+        )
       : [];
 
   const totalAnswers =
@@ -24,7 +26,7 @@ export default function ActivePoll({
   const answerPercentages =
     userType === "teacher"
       ? answerCounts.map((count) =>
-          totalAnswers === 0 ? 0 : Math.round((count / totalAnswers) * 100)
+          totalAnswers === 0 ? 0 : Math.round((count / totalAnswers) * 100),
         )
       : [];
 
@@ -41,14 +43,31 @@ export default function ActivePoll({
         <div className="flex items-center mb-4">
           <span className="font-bold text-lg mr-4">Question</span>
           <span className="flex items-center text-red-500 font-semibold">
-            <svg className="w-5 h-5 mr-1" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2" fill="none"/>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6l4 2" />
+            <svg
+              className="w-5 h-5 mr-1"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              viewBox="0 0 24 24"
+            >
+              <circle
+                cx="12"
+                cy="12"
+                r="10"
+                stroke="currentColor"
+                strokeWidth="2"
+                fill="none"
+              />
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M12 6v6l4 2"
+              />
             </svg>
             {formatTimer(timer)}
           </span>
         </div>
-        <div className="rounded-lg overflow-hidden border mb-6">
+        <div className="rounded-lg overflow-hidden border mb-6 bg-gradient-to-r from-[#7765DA] to-[#4F0DCE]">
           <div className="bg-[#373737] text-white px-4 py-3 font-semibold">
             {question}
           </div>
@@ -61,7 +80,9 @@ export default function ActivePoll({
                     ? "border-[#5767D0] bg-[#7765DA]/10"
                     : "border-[#6E6E6E]/20 bg-white"
                 }`}
-                onClick={() => userType === "student" && onSelect && onSelect(idx)}
+                onClick={() =>
+                  userType === "student" && onSelect && onSelect(idx)
+                }
               >
                 {userType === "teacher" && (
                   <div
@@ -104,4 +125,4 @@ export default function ActivePoll({
       </div>
     </div>
   );
-} 
+}
